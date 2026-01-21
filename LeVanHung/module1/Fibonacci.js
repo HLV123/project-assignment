@@ -1,7 +1,7 @@
 /**
- * Module Fibonacci
+ * Module Fibonacci - Implementation 1: Recursion
  * @param {number} n - Vị trí trong dãy Fibonacci (n >= 0)
- * @param {boolean} flag - true: dùng đệ quy, false: dùng vòng lặp
+ * @param {boolean} flag - true: dùng đệ quy (implementation này chỉ support true)
  * @returns {number} - Số Fibonacci thứ n
  */
 function Fibonacci(n, flag) {
@@ -14,18 +14,12 @@ function Fibonacci(n, flag) {
     if (n === 0) return 0;
     if (n === 1) return 1;
     
-    if (flag) {
-        // Sử dụng đệ quy
+    // Implementation 1: Chỉ hỗ trợ đệ quy
+    if (flag === true) {
+        // Đệ quy thuần túy: F(n) = F(n-1) + F(n-2)
         return Fibonacci(n - 1, flag) + Fibonacci(n - 2, flag);
     } else {
-        // Sử dụng vòng lặp (hiệu quả hơn)
-        let a = 0, b = 1;
-        for (let i = 2; i <= n; i++) {
-            let temp = a + b;
-            a = b;
-            b = temp;
-        }
-        return b;
+        throw new Error("Implementation 1 chỉ hỗ trợ flag = true (đệ quy)");
     }
 }
 
@@ -34,10 +28,17 @@ module.exports = Fibonacci;
 
 // Test cases
 if (require.main === module) {
-    console.log("=== Test Fibonacci Module ===");
-    console.log("F(0, false) =", Fibonacci(0, false)); // 0
-    console.log("F(1, false) =", Fibonacci(1, false)); // 1
+    console.log("=== Implementation 1: Recursion (flag = true) ===");
+    console.log("F(0, true) =", Fibonacci(0, true));   // 0
+    console.log("F(1, true) =", Fibonacci(1, true));   // 1
     console.log("F(5, true) =", Fibonacci(5, true));   // 5
-    console.log("F(10, false) =", Fibonacci(10, false)); // 55
-    console.log("F(15, false) =", Fibonacci(15, false)); // 610
+    console.log("F(10, true) =", Fibonacci(10, true)); // 55
+    console.log("F(15, true) =", Fibonacci(15, true)); // 610
+    
+    console.log("\n=== Test với flag = false (sẽ báo lỗi) ===");
+    try {
+        Fibonacci(10, false);
+    } catch (e) {
+        console.log("Error:", e.message);
+    }
 }
